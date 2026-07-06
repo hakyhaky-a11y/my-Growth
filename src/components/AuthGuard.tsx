@@ -9,14 +9,14 @@ export default function AuthGuard() {
 
   useEffect(() => {
     // 检查当前登录状态
-    supabase.auth.getSession().then(({ data: { session } }) => {
+    supabase.auth.getSession().then(({ data: { session } }: { data: { session: any } }) => {
       setIsLoggedIn(!!session)
       setLoading(false)
     })
 
     // 监听认证状态变化
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      (_event, session) => {
+      (_event: any, session: any) => {
         setIsLoggedIn(!!session)
         setLoading(false)
       }

@@ -25,11 +25,11 @@ function createLocalMockClient() {
     auth: {
       getSession: async () => ({ data: { session: { user: currentUser } }, error: null }),
       getUser: async () => ({ data: { user: currentUser }, error: null }),
-      signUp: async ({ email, password }: any) => {
+      signUp: async ({ email, password: _pw }: any) => {
         currentUser.email = email
         return { data: { user: currentUser, session: { user: currentUser } }, error: null }
       },
-      signInWithPassword: async ({ email, password }: any) => {
+      signInWithPassword: async ({ email, password: _pw }: any) => {
         currentUser.email = email
         return { data: { user: currentUser, session: { user: currentUser } }, error: null }
       },
@@ -49,7 +49,7 @@ function createLocalMockClient() {
         }
       }
       return {
-        select: (columns?: string) => ({
+        select: (_columns?: string) => ({
           eq: (col: string, val: any) => {
             const notes = getNotes().filter((n: any) => n[col] === val)
             return { data: notes, error: null }

@@ -42,7 +42,7 @@ export default function ExportPage() {
 
       // 提取所有标签
       const tagSet = new Set<string>()
-      ;(data || []).forEach((note) => note.tags.forEach((tag: string) => tagSet.add(tag)))
+      ;(data || []).forEach((note: WrongNote) => note.tags.forEach((tag: string) => tagSet.add(tag)))
       setAllTags(Array.from(tagSet))
     } catch (err) {
       console.error('加载错题失败:', err)

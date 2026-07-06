@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { HashRouter, Routes, Route, Navigate } from 'react-router-dom'
 import Layout from './components/Layout'
 import AuthGuard from './components/AuthGuard'
 import LoginPage from './pages/LoginPage'
@@ -8,10 +8,10 @@ import NoteDetailPage from './pages/NoteDetailPage'
 import AIQuizPage from './pages/AIQuizPage'
 import ExportPage from './pages/ExportPage'
 
-// 路由配置
+// 路由配置（使用 HashRouter 适配 GitHub Pages 静态托管）
 export default function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <Routes>
         {/* 登录页（独立布局，不在 Layout 内） */}
         <Route path="/login" element={<LoginPage />} />
@@ -30,6 +30,6 @@ export default function App() {
         {/* 404 重定向到首页 */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   )
 }

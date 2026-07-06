@@ -6,6 +6,7 @@ export default defineConfig({
   plugins: [
     tailwindcss(),
   ],
+  base: '/my-Growth/',
   server: {
     proxy: {
       '/supabase': {
